@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قالب عربي RTL — صفحة واحدة، بدون اعتماديات</title>
+<meta name="description" content="قالب بداية لصفحات الويب العربية: اتجاه RTL، خطوط النظام، نماذج وجداول، وأنماط طباعة تعمل على الموبايل.">
+<link rel="stylesheet" href="css/rtl.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطى إلى المحتوى</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#main">
+      <span class="logo-mark">ع</span>
+      <span>قالب عربي</span>
+    </a>
+    <nav aria-label="التنقل الرئيسي">
+      <ul>
+        <li><a href="#type" aria-current="page">النصوص</a></li>
+        <li><a href="#forms">النماذج</a></li>
+        <li><a href="#tables">الجداول</a></li>
+        <li><a href="#print">الطباعة</a></li>
+        <li><a href="https://github.com/lo69t/arabic-rtl-starter">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>صفحة عربية تظبط من أول مرة</h1>
+  <p>
+    ده قالب بداية لصفحة ويب عربية: اتجاه من اليمين للشمال، خطوط النظام بدون تحميل،
+    مسافات بخصائص منطقية، نماذج وجداول، وأنماط طباعة تطلع فاتورة نظيفة على ورقة A4.
+    ملف CSS واحد ومفيش أي مكتبة.
+  </p>
+  <p><span class="badge">بدون اعتماديات</span> <span class="badge">جاهز للموبايل</span> <span class="badge">يدعم الوضع الليلي</span></p>
+
+  <section id="type" class="card">
+    <h2>النصوص</h2>
+    <p>
+      العربي محتاج سطر أطول من اللاتيني، لأن التشكيل والحروف النازلة بتحتاج مساحة.
+      القالب بيستخدم <code>line-height: 1.85</code>، وعرض سطر أقصى <code>68ch</code>
+      عشان القراءة تبقى مريحة على الشاشة والموبايل.
+    </p>
+    <h3>عنوان فرعي</h3>
+    <p>
+      المسافات هنا كلها بخصائص منطقية: <code>margin-inline-start</code> بدل <code>margin-left</code>،
+      و<code>padding-block</code> بدل <code>padding-top/bottom</code>. النتيجة إن نفس الملف
+      يشتغل في صفحة عربية وصفحة إنجليزية من غير نسخة تانية.
+    </p>
+    <p>
+      لما تحط رقم أو كود وسط جملة عربية، اعزله بـ <code>&lt;bdi&gt;</code> أو الكلاس
+      <code>.ltr</code>، وإلا ترتيب الأرقام والعلامات بيتلخبط. مثال: الرقم
+      <bdi class="ltr">1,234.56</bdi> والكود <code>npm test</code> في نص الجملة.
+    </p>
+  </section>
+
+  <section id="forms" class="card">
+    <h2>النماذج</h2>
+    <div class="grid">
+      <div>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input id="name" type="text" placeholder="اكتب الاسم" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="phone">الموبايل</label>
+          <input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel">
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label for="amount">المبلغ</label>
+          <input id="amount" type="text" inputmode="decimal" placeholder="0.00" value="1250.75">
+        </div>
+        <div class="field">
+          <label for="city">المحافظة</label>
+          <select id="city">
+            <option>الإسكندرية</option>
+            <option>البحيرة</option>
+            <option>القاهرة</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="note">ملاحظات</label>
+      <textarea id="note" placeholder="أي تفاصيل إضافية"></textarea>
+    </div>
+    <button class="btn" type="button">حفظ</button>
+    <button class="btn ghost" type="button">إلغاء</button>
+  </section>
+
+  <section id="tables" class="card">
+    <h2>الجداول</h2>
+    <p>الجدول بيلف أفقيًا لوحده على الموبايل بدل ما يكسر الصفحة.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">الصنف</th>
+            <th scope="col" class="num">الكمية</th>
+            <th scope="col" class="num">السعر</th>
+            <th scope="col" class="num">الإجمالي</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>باراسيتامول ٥٠٠ مجم</td>
+            <td class="num">3</td>
+            <td class="num">12.75</td>
+            <td class="num">38.25</td>
+          </tr>
+          <tr>
+            <td>أموكسيسيلين ٥٠٠ مجم</td>
+            <td class="num">1</td>
+            <td class="num">64.00</td>
+            <td class="num">64.00</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">الإجمالي</td>
+            <td class="num">102.25</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="print" class="card">
+    <h2>الطباعة</h2>
+    <p>
+      اضغط <kbd>Ctrl</kbd> + <kbd>P</kbd> وشوف المعاينة: الترويسة والفوتر والأزرار بتختفي،
+      الجدول بيمتد لعرض الورقة، وأي صف مش بيتقطع بين صفحتين. جرّب.
+    </p>
+    <p class="no-print">
+      لو عايز تطبع جزء معين بس، حط عليه الكلاس <code>.card</code> وخلي الباقي
+      <code>.no-print</code>.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>الاستخدام</h2>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;link rel="stylesheet" href="css/rtl.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="wrap"&gt;...&lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>قالب عربي — استخدمه وعدّل فيه براحتك.</span>
+    <span>MIT</span>
+  </div>
+</footer>
+</body>
+</html>
